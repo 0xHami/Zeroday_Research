@@ -1,0 +1,16 @@
+latest: Pulling from playwright
+77b4793eaba5: Pulling fs layer
+9b857f539cb1: Pulling fs layer
+e54ef8d72338: Pulling fs layer
+f237ee1fd51a: Pulling fs layer
+f237ee1fd51a: Download complete
+9b857f539cb1: Download complete
+e54ef8d72338: Download complete
+9b857f539cb1: Pull complete
+f237ee1fd51a: Pull complete
+e54ef8d72338: Pull complete
+77b4793eaba5: Download complete
+77b4793eaba5: Pull complete
+Digest: sha256:02810c978d5396bf382ab6015c25ad6bed9e39f4a41c5b9c829e9fea439274e2
+Status: Downloaded newer image for mcr.microsoft.com/playwright:latest
+mcr.microsoft.com/playwright:latest

@@ -1,0 +1,636 @@
+time="2026-09-27T16:17:05-04:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [app internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.19kB done
+#1 DONE 0.0s
+
+#2 [app internal] load metadata for docker.io/library/python:3.14.7-alpine3.24
+#2 ...
+
+#3 [app internal] load metadata for ghcr.io/astral-sh/uv:0.10.7
+#3 DONE 0.3s
+
+#2 [app internal] load metadata for docker.io/library/python:3.14.7-alpine3.24
+#2 DONE 0.3s
+
+#4 [app internal] load metadata for docker.io/oven/bun:1.4.2-alpine
+#4 DONE 0.3s
+
+#5 [app internal] load .dockerignore
+#5 transferring context: 1.52kB done
+#5 DONE 0.0s
+
+#6 [app internal] load build context
+#6 DONE 0.0s
+
+#7 [app runner  1/20] FROM docker.io/library/python:3.14.7-alpine3.24@sha256:9e9fde4d32eedce0b661d9ab91e826b62dddf28e928c230ec55f1866cac66b01
+#7 resolve docker.io/library/python:3.14.7-alpine3.24@sha256:9e9fde4d32eedce0b661d9ab91e826b62dddf28e928c230ec55f1866cac66b01 0.1s done
+#7 DONE 0.1s
+
+#8 [app] FROM ghcr.io/astral-sh/uv:0.10.7@sha256:edd1fd89f3e5b005814cc8f777610445d7b7e3ed05361f9ddfae67bebfe8456a
+#8 resolve ghcr.io/astral-sh/uv:0.10.7@sha256:edd1fd89f3e5b005814cc8f777610445d7b7e3ed05361f9ddfae67bebfe8456a
+#8 resolve ghcr.io/astral-sh/uv:0.10.7@sha256:edd1fd89f3e5b005814cc8f777610445d7b7e3ed05361f9ddfae67bebfe8456a 0.1s done
+#8 DONE 0.1s
+
+#9 [app collab-builder 1/7] FROM docker.io/oven/bun:1.4.2-alpine@sha256:d888c0ae6c86d7866ff10c5aafdd9077b36aee6455b33dd270fb93c0dd5cef6f
+#9 resolve docker.io/oven/bun:1.4.2-alpine@sha256:d888c0ae6c86d7866ff10c5aafdd9077b36aee6455b33dd270fb93c0dd5cef6f 0.1s done
+#9 DONE 0.1s
+
+#10 [app collab-builder 2/7] WORKDIR /app
+#10 CACHED
+
+#11 [app frontend-runner  3/10] RUN apk upgrade --no-cache && apk add --no-cache curl
+#11 CACHED
+
+#12 [app frontend-runner  4/10] RUN addgroup --system --gid 1001 nodejs     && adduser --system --uid 1001 nextjs
+#12 CACHED
+
+#6 [app internal] load build context
+#6 transferring context: 177.23kB 0.1s done
+#6 DONE 0.1s
+
+#13 [app frontend-deps 3/5] WORKDIR /app
+#13 CACHED
+
+#14 [app frontend-deps 4/5] COPY apps/web/package.json apps/web/bun.lock* ./
+#14 CACHED
+
+#15 [app frontend-deps 2/5] RUN apk upgrade --no-cache && apk add --no-cache libc6-compat
+#15 CACHED
+
+#16 [app frontend-deps 5/5] RUN bun install --frozen-lockfile
+#16 CACHED
+
+#17 [app runner  2/20] RUN apk upgrade --no-cache     && apk add --no-cache nginx curl netcat-openbsd ca-certificates bash nodejs npm libstdc++     && npm install -g pm2     && rm -rf /root/.npm     && mkdir -p /run/nginx
+#17 CACHED
+
+#18 [app runner  3/20] RUN python -m pip uninstall --yes pip     && rm -rf /usr/local/lib/python3.14/ensurepip
+#18 CACHED
+
+#19 [app runner  4/20] COPY --from=frontend-deps /usr/local/bin/bun /usr/local/bin/bun
+#19 CACHED
+
+#20 [app runner  5/20] COPY --from=ghcr.io/astral-sh/uv:0.10.7 /uv /uvx /bin/
+#20 CACHED
+
+#21 [app collab-builder 4/7] RUN bun install --frozen-lockfile
+#21 CACHED
+
+#22 [app collab-builder 5/7] COPY apps/collab/tsconfig.json ./
+#22 CACHED
+
+#23 [app collab-builder 3/7] COPY apps/collab/package.json apps/collab/bun.lock* ./
+#23 CACHED
+
+#24 [app collab-builder 6/7] COPY apps/collab/src/ ./src/
+#24 CACHED
+
+#25 [app collab-builder 7/7] RUN bun run build
+#25 CACHED
+
+#26 [app frontend-builder 3/6] COPY --from=frontend-deps /app/node_modules ./node_modules
+#26 DONE 17.5s
+
+#27 [app frontend-builder 4/6] COPY apps/web .
+#27 DONE 0.9s
+
+#28 [app frontend-builder 5/6] RUN rm -f .env*
+#28 DONE 0.2s
+
+#29 [app frontend-builder 6/6] RUN bun run build
+#29 0.557 $ next build
+#29 0.951 ▲ Next.js 16.3.2 (Turbopack)
+#29 1.216 [@sentry/nextjs] DEPRECATION WARNING: disableLogger is deprecated and will be removed in a future version. Use webpack.treeshake.removeDebugLogging instead. (Not supported with Turbopack.)
+#29 1.238 ✓ Running next.config.js took 287ms
+#29 1.279 - Experiments (use with caution):
+#29 1.279   · clientTraceMetadata
+#29 1.279   · optimizePackageImports
+#29 1.279 
+#29 1.301   Creating an optimized production build ...
+#29 1.734 [@sentry/nextjs] DEPRECATION WARNING: disableLogger is deprecated and will be removed in a future version. Use webpack.treeshake.removeDebugLogging instead. (Not supported with Turbopack.)
+#29 20.48 ✓ Compiled successfully in 18.7s
+#29 20.48   Running next.config.js provided runAfterProductionCompile ...
+#29 21.10 ✓ Completed runAfterProductionCompile in 624ms
+#29 21.11   Running TypeScript ...
+#29 50.59   Finished TypeScript in 29.5s ...
+#29 50.60   Collecting page data using 15 workers ...
+#29 51.82   Generating static pages using 15 workers (0/33) ...
+#29 51.85   Generating static pages using 15 workers (8/33) 
+#29 52.23   Generating static pages using 15 workers (16/33) 
+#29 52.32   Generating static pages using 15 workers (24/33) 
+#29 52.45 ✓ Generating static pages using 15 workers (33/33) in 626ms
+#29 52.45 Turbopack build encountered 4 warnings:
+#29 52.45 ./sentry.server.config.ts:17:11
+#29 52.45 Warning: Dynamic filesystem access causes tracing of the whole project
+#29 52.45   [90m15 |[0m   [36mfor[0m ([36mconst[0m configPath [36mof[0m possiblePaths) {
+#29 52.45   [90m16 |[0m     [36mtry[0m {
+#29 52.45 [33m[1m>[0m [90m17 |[0m       [36mif[0m (fs.existsSync(configPath)) {
+#29 52.45   [90m   |[0m           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+#29 52.45   [90m18 |[0m         [36mconst[0m rc = [33mJSON[0m.parse(fs.readFileSync(configPath, [32m"utf8"[0m));
+#29 52.45   [90m19 |[0m         [33mSENTRY_DSN[0m = rc.[33mNEXT_PUBLIC_LEARNHOUSE_SENTRY_DSN[0m || [33mSENTRY_DSN[0m;
+#29 52.45   [90m20 |[0m         [33mLEARNHOUSE_ENV[0m = rc.[33mNEXT_PUBLIC_LEARNHOUSE_ENV[0m || [33mLEARNHOUSE_ENV[0m;
+#29 52.45 
+#29 52.45 Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+#29 52.45 This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+#29 52.45 This can slow down deployments or lead to failures when size limits are exceeded.
+#29 52.45 To resolve this, you can
+#29 52.45 - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+#29 52.45 - only use them in development, or
+#29 52.45 - opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+#29 52.45 - remove them.
+#29 52.45 
+#29 52.45 Import traces:
+#29 52.45   Instrumentation:
+#29 52.45     ./sentry.server.config.ts
+#29 52.45     ./instrumentation.ts
+#29 52.45 
+#29 52.45   App Route:
+#29 52.45     ./sentry.server.config.ts
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./app/api/auth/[...path]/route.ts
+#29 52.45 
+#29 52.45 
+#29 52.45 ./sentry.server.config.ts:18:31
+#29 52.45 Warning: Dynamic filesystem access causes tracing of the whole project
+#29 52.45   [90m16 |[0m     [36mtry[0m {
+#29 52.45   [90m17 |[0m       [36mif[0m (fs.existsSync(configPath)) {
+#29 52.45 [33m[1m>[0m [90m18 |[0m         [36mconst[0m rc = [33mJSON[0m.parse(fs.readFileSync(configPath, [32m"utf8"[0m));
+#29 52.45   [90m   |[0m                               [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+#29 52.45   [90m19 |[0m         [33mSENTRY_DSN[0m = rc.[33mNEXT_PUBLIC_LEARNHOUSE_SENTRY_DSN[0m || [33mSENTRY_DSN[0m;
+#29 52.45   [90m20 |[0m         [33mLEARNHOUSE_ENV[0m = rc.[33mNEXT_PUBLIC_LEARNHOUSE_ENV[0m || [33mLEARNHOUSE_ENV[0m;
+#29 52.45   [90m21 |[0m         [36mbreak[0m;
+#29 52.45 
+#29 52.45 Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+#29 52.45 This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+#29 52.45 This can slow down deployments or lead to failures when size limits are exceeded.
+#29 52.45 To resolve this, you can
+#29 52.45 - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+#29 52.45 - only use them in development, or
+#29 52.45 - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+#29 52.45 - remove them.
+#29 52.45 
+#29 52.45 Import traces:
+#29 52.45   Instrumentation:
+#29 52.45     ./sentry.server.config.ts
+#29 52.45     ./instrumentation.ts
+#29 52.45 
+#29 52.45   App Route:
+#29 52.45     ./sentry.server.config.ts
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./app/api/auth/[...path]/route.ts
+#29 52.45 
+#29 52.45 
+#29 52.45 ./services/config/config.ts:42:15
+#29 52.45 Warning: Dynamic filesystem access causes tracing of the whole project
+#29 52.45   [90m40 |[0m       [36mfor[0m ([36mconst[0m configPath [36mof[0m possiblePaths) {
+#29 52.45   [90m41 |[0m         [36mtry[0m {
+#29 52.45 [33m[1m>[0m [90m42 |[0m           [36mif[0m (fs.existsSync(configPath)) {
+#29 52.45   [90m   |[0m               [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+#29 52.45   [90m43 |[0m             runtimeConfig = [33mJSON[0m.parse(fs.readFileSync(configPath, [32m'utf8'[0m));
+#29 52.45   [90m44 |[0m             [36mbreak[0m;
+#29 52.45   [90m45 |[0m           }
+#29 52.45 
+#29 52.45 Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+#29 52.45 This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+#29 52.45 This can slow down deployments or lead to failures when size limits are exceeded.
+#29 52.45 To resolve this, you can
+#29 52.45 - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+#29 52.45 - only use them in development, or
+#29 52.45 - opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+#29 52.45 - remove them.
+#29 52.45 
+#29 52.45 Import traces:
+#29 52.45   #1 [App Route]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./app/api/auth/[...path]/route.ts
+#29 52.45 
+#29 52.45   #2 [Middleware]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./proxy.ts
+#29 52.45 
+#29 52.45   #3 [Server Component]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./services/payments/groups.ts
+#29 52.45 
+#29 52.45   #4 [Server Component]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./services/courses/activities.ts
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/course/[courseuuid]/activity/[activityid]/page.tsx
+#29 52.45 
+#29 52.45   #5 [Client Component SSR]:
+#29 52.45     ./services/config/config.ts [Client Component SSR]
+#29 52.45     ./components/Contexts/AuthContext.tsx [Client Component SSR]
+#29 52.45     ./components/Providers.tsx [Client Component SSR]
+#29 52.45     ./components/Providers.tsx [Server Component]
+#29 52.45     ./app/layout.tsx [Server Component]
+#29 52.45 
+#29 52.45   #6 [Client Component Browser]:
+#29 52.45     ./services/config/config.ts [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/ErrorActions.tsx [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/Error.tsx [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/BoundaryError.tsx [Client Component Browser]
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/courses/error.tsx [Client Component Browser]
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/courses/error.tsx [Server Component]
+#29 52.45 
+#29 52.45 
+#29 52.45 ./services/config/config.ts:43:40
+#29 52.45 Warning: Dynamic filesystem access causes tracing of the whole project
+#29 52.45   [90m41 |[0m         [36mtry[0m {
+#29 52.45   [90m42 |[0m           [36mif[0m (fs.existsSync(configPath)) {
+#29 52.45 [33m[1m>[0m [90m43 |[0m             runtimeConfig = [33mJSON[0m.parse(fs.readFileSync(configPath, [32m'utf8'[0m));
+#29 52.45   [90m   |[0m                                        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+#29 52.45   [90m44 |[0m             [36mbreak[0m;
+#29 52.45   [90m45 |[0m           }
+#29 52.45   [90m46 |[0m         } [36mcatch[0m {
+#29 52.45 
+#29 52.45 Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+#29 52.45 This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+#29 52.45 This can slow down deployments or lead to failures when size limits are exceeded.
+#29 52.45 To resolve this, you can
+#29 52.45 - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+#29 52.45 - only use them in development, or
+#29 52.45 - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+#29 52.45 - remove them.
+#29 52.45 
+#29 52.45 Import traces:
+#29 52.45   #1 [App Route]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./app/api/auth/[...path]/route.ts
+#29 52.45 
+#29 52.45   #2 [Middleware]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./proxy.ts
+#29 52.45 
+#29 52.45   #3 [Server Component]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./services/payments/groups.ts
+#29 52.45 
+#29 52.45   #4 [Server Component]:
+#29 52.45     ./services/config/config.ts
+#29 52.45     ./services/courses/activities.ts
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/course/[courseuuid]/activity/[activityid]/page.tsx
+#29 52.45 
+#29 52.45   #5 [Client Component SSR]:
+#29 52.45     ./services/config/config.ts [Client Component SSR]
+#29 52.45     ./components/Contexts/AuthContext.tsx [Client Component SSR]
+#29 52.45     ./components/Providers.tsx [Client Component SSR]
+#29 52.45     ./components/Providers.tsx [Server Component]
+#29 52.45     ./app/layout.tsx [Server Component]
+#29 52.45 
+#29 52.45   #6 [Client Component Browser]:
+#29 52.45     ./services/config/config.ts [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/ErrorActions.tsx [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/Error.tsx [Client Component Browser]
+#29 52.45     ./components/Objects/StyledElements/Error/BoundaryError.tsx [Client Component Browser]
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/courses/error.tsx [Client Component Browser]
+#29 52.45     ./app/orgs/[orgslug]/(withmenu)/courses/error.tsx [Server Component]
+#29 52.45 
+#29 52.45 
+#29 52.45   Finalizing page optimization ...
+#29 52.97 
+#29 52.98 Route (app)
+#29 52.98 ┌ ○ /_not-found
+#29 52.98 ├ ƒ /account
+#29 52.98 ├ ƒ /admin
+#29 52.98 ├ ƒ /admin/analytics
+#29 52.98 ├ ƒ /admin/developers
+#29 52.98 ├ ƒ /admin/login
+#29 52.98 ├ ƒ /admin/organizations
+#29 52.98 ├ ƒ /admin/organizations/[orgId]
+#29 52.98 ├ ƒ /admin/users
+#29 52.98 ├ ƒ /api/auth/[...path]
+#29 52.98 ├ ƒ /api/auth/google/authorize
+#29 52.98 ├ ƒ /api/auth/google/token
+#29 52.98 ├ ƒ /api/auth/token-exchange
+#29 52.98 ├ ƒ /api/billing/cancel
+#29 52.98 ├ ƒ /api/billing/checkout
+#29 52.98 ├ ƒ /api/billing/cron/reconcile
+#29 52.98 ├ ƒ /api/billing/fulfill
+#29 52.98 ├ ƒ /api/billing/invoices
+#29 52.98 ├ ƒ /api/billing/pack-checkout
+#29 52.98 ├ ƒ /api/billing/portal
+#29 52.98 ├ ƒ /api/billing/prices
+#29 52.98 ├ ƒ /api/billing/promo
+#29 52.98 ├ ƒ /api/billing/subscription
+#29 52.98 ├ ƒ /api/billing/switch
+#29 52.98 ├ ƒ /api/billing/upcoming
+#29 52.98 ├ ƒ /api/billing/webhook
+#29 52.98 ├ ƒ /api/health
+#29 52.98 ├ ƒ /api/loops/admin
+#29 52.98 ├ ƒ /api/podcast/[podcastuuid]/feed
+#29 52.98 ├ ƒ /api/revalidate
+#29 52.98 ├ ƒ /api/robots
+#29 52.98 ├ ƒ /api/scorm/[...path]
+#29 52.98 ├ ƒ /api/signup
+#29 52.98 ├ ƒ /api/sitemap
+#29 52.98 ├ ƒ /api/turnstile/verify
+#29 52.98 ├ ƒ /api/v1/[...path]
+#29 52.98 ├ ƒ /auth/callback/google
+#29 52.98 ├ ƒ /auth/forgot
+#29 52.98 ├ ƒ /auth/login
+#29 52.98 ├ ƒ /auth/magic
+#29 52.98 ├ ƒ /auth/reset
+#29 52.98 ├ ƒ /auth/signup
+#29 52.98 ├ ƒ /auth/sso/callback
+#29 52.98 ├ ƒ /auth/token-exchange
+#29 52.98 ├ ƒ /auth/verify-email
+#29 52.98 ├ ƒ /billing
+#29 52.98 ├ ƒ /board/[boarduuid]
+#29 52.98 ├ ƒ /editor/course/[courseid]/activity/[activityuuid]/edit
+#29 52.98 ├ ƒ /editor/playground/[playgrounduuid]/edit
+#29 52.98 ├ ƒ /embed/[orgslug]/course/[courseuuid]/activity/[activityid]
+#29 52.98 ├ ○ /home
+#29 52.98 ├ ƒ /new
+#29 52.98 ├ ƒ /organizations
+#29 52.98 ├ ƒ /orgs/[orgslug]
+#29 52.98 ├ ƒ /orgs/[orgslug]/account
+#29 52.98 ├ ƒ /orgs/[orgslug]/account/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/boards
+#29 52.98 ├ ƒ /orgs/[orgslug]/certificates/[uuid]/verify
+#29 52.98 ├ ƒ /orgs/[orgslug]/communities
+#29 52.98 ├ ƒ /orgs/[orgslug]/community/[communityuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/community/[communityuuid]/discussion/[discussionuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/copilot
+#29 52.98 ├ ƒ /orgs/[orgslug]/course/[courseuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/course/[courseuuid]/activity/[activityid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/courses
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/analytics
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/assignments
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/assignments/[assignmentuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/boards
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/boards/[boarduuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/boards/[boarduuid]/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/communities
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/communities/[communityuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/communities/[communityuuid]/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/courses
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/courses/course/[courseuuid]/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/courses/migrate
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/developers
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/developers/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/library
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/library/folder/[folderid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/onboarding
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/org/settings/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/payments/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/playgrounds
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/podcasts
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/podcasts/podcast/[podcastuuid]/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/users/analytics/[userId]
+#29 52.98 ├ ƒ /orgs/[orgslug]/dash/users/settings/[subpage]
+#29 52.98 ├ ƒ /orgs/[orgslug]/library
+#29 52.98 ├ ƒ /orgs/[orgslug]/library/folder/[folderid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/playground/[playgrounduuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/playgrounds
+#29 52.98 ├ ƒ /orgs/[orgslug]/podcast/[podcastuuid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/podcasts
+#29 52.98 ├ ƒ /orgs/[orgslug]/search
+#29 52.98 ├ ƒ /orgs/[orgslug]/store
+#29 52.98 ├ ƒ /orgs/[orgslug]/store/offers/[offerid]
+#29 52.98 ├ ƒ /orgs/[orgslug]/trail
+#29 52.98 ├ ƒ /orgs/[orgslug]/user/[username]
+#29 52.98 ├ ○ /payments/stripe/connect/oauth
+#29 52.98 └ ƒ /subscriptions
+#29 52.98 
+#29 52.98 
+#29 52.98 ƒ Proxy (Middleware)
+#29 52.98 
+#29 52.98 ○  (Static)   prerendered as static content
+#29 52.98 ƒ  (Dynamic)  server-rendered on demand
+#29 52.98 
+#29 DONE 55.7s
+
+#30 [app frontend-runner  5/10] COPY --from=frontend-builder /app/public ./public
+#30 DONE 0.9s
+
+#31 [app frontend-runner  6/10] RUN mkdir .next && chown nextjs:nodejs .next
+#31 DONE 0.5s
+
+#32 [app frontend-runner  7/10] COPY --from=frontend-builder --chown=nextjs:nodejs /app/.next/standalone ./
+#32 DONE 2.6s
+
+#33 [app frontend-runner  8/10] COPY --from=frontend-builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+#33 DONE 1.1s
+
+#34 [app frontend-runner  9/10] COPY --chown=nextjs:nodejs apps/web/server-wrapper.js ./
+#34 DONE 0.4s
+
+#35 [app frontend-runner 10/10] RUN chmod +x server-wrapper.js
+#35 DONE 0.5s
+
+#36 [app runner  6/20] COPY --from=frontend-runner /app /app/web
+#36 DONE 3.0s
+
+#37 [app runner  7/20] WORKDIR /app/api
+#37 DONE 0.3s
+
+#38 [app runner  8/20] COPY ./apps/api/uv.lock ./apps/api/pyproject.toml ./
+#38 DONE 0.2s
+
+#39 [app runner  9/20] RUN uv sync --frozen --no-dev --no-install-project --no-cache
+#39 0.659 Using CPython 3.14.7 interpreter at: /usr/local/bin/python3
+#39 0.660 Creating virtual environment at: .venv
+#39 0.954 Downloading google-genai (1.1MiB)
+#39 1.284 Downloading faker (2.0MiB)
+#39 1.284 Downloading stripe (2.1MiB)
+#39 1.285 Downloading openai (1.9MiB)
+#39 1.285 Downloading anthropic (1.2MiB)
+#39 1.285 Downloading cryptography (4.8MiB)
+#39 1.286 Downloading tiktoken (1.3MiB)
+#39 1.286 Downloading pygments (1.2MiB)
+#39 1.287 Downloading mistralai (1.2MiB)
+#39 1.287 Downloading pydantic-ai-slim (1.7MiB)
+#39 1.288 Downloading psycopg2-binary (3.2MiB)
+#39 1.288 Downloading botocore (15.1MiB)
+#39 1.288 Downloading asyncpg (3.3MiB)
+#39 1.288 Downloading pydantic-core (2.2MiB)
+#39 1.288 Downloading pillow (6.7MiB)
+#39 1.301 Downloading greenlet (1.6MiB)
+#39 1.301 Downloading sqlalchemy (3.1MiB)
+#39 6.610  Downloaded google-genai
+#39 6.851  Downloaded pygments
+#39 6.990  Downloaded mistralai
+#39 7.019  Downloaded anthropic
+#39 7.042  Downloaded tiktoken
+#39 7.785  Downloaded greenlet
+#39 7.872  Downloaded pydantic-ai-slim
+#39 8.100  Downloaded openai
+#39 8.223  Downloaded faker
+#39 8.360  Downloaded stripe
+#39 8.500  Downloaded pydantic-core
+#39 9.430  Downloaded sqlalchemy
+#39 9.437  Downloaded psycopg2-binary
+#39 9.544  Downloaded asyncpg
+#39 10.15  Downloaded cryptography
+#39 10.84  Downloaded pillow
+#39 12.11  Downloaded botocore
+#39 12.12 Prepared 104 packages in 11.42s
+#39 12.50 Installed 104 packages in 374ms
+#39 12.50  + aiosqlite==0.22.1
+#39 12.51  + alembic==1.20.0
+#39 12.51  + alembic-postgresql-enum==1.10.0
+#39 12.51  + annotated-doc==0.0.4
+#39 12.51  + annotated-types==0.7.0
+#39 12.51  + anthropic==1.4.0
+#39 12.51  + anyio==4.12.1
+#39 12.51  + argon2-cffi==25.1.0
+#39 12.51  + argon2-cffi-bindings==25.1.0
+#39 12.51  + asyncpg==0.31.0
+#39 12.51  + beautifulsoup4==4.15.0
+#39 12.51  + boto3==1.43.96
+#39 12.51  + botocore==1.43.96
+#39 12.51  + certifi==2026.1.4
+#39 12.51  + cffi==2.0.0
+#39 12.51  + charset-normalizer==3.4.4
+#39 12.51  + click==8.5.0
+#39 12.51  + coverage==7.13.2
+#39 12.51  + cryptography==50.0.1
+#39 12.51  + defusedxml==0.7.1
+#39 12.51  + distro==1.9.0
+#39 12.51  + dnspython==2.8.0
+#39 12.51  + docstring-parser==0.18.0
+#39 12.51  + email-validator==2.3.0
+#39 12.51  + eval-type-backport==0.4.0
+#39 12.51  + faker==40.39.0
+#39 12.51  + fastapi==0.141.1
+#39 12.51  + genai-prices==0.1.6
+#39 12.51  + google-auth==2.56.2
+#39 12.51  + google-genai==2.24.0
+#39 12.51  + greenlet==3.3.1
+#39 12.51  + griffelib==2.0.0
+#39 12.51  + h11==0.16.0
+#39 12.51  + httpcore==1.0.9
+#39 12.51  + httpcore2==2.12.0
+#39 12.51  + httpx==0.28.1
+#39 12.51  + httpx2==2.12.0
+#39 12.51  + idna==3.19
+#39 12.51  + importlib-metadata==8.7.1
+#39 12.51  + iniconfig==2.3.0
+#39 12.51  + jiter==0.16.0
+#39 12.51  + jmespath==1.1.0
+#39 12.51  + jsonpath-python==1.1.6
+#39 12.51  + logfire-api==4.36.0
+#39 12.51  + mako==1.4.1
+#39 12.51  + markdown-it-py==4.0.0
+#39 12.51  + markupsafe==3.0.3
+#39 12.51  + mdurl==0.1.2
+#39 12.51  + mistralai==2.9.4
+#39 12.51  + openai==3.13.0
+#39 12.51  + opentelemetry-api==1.39.1
+#39 12.51  + opentelemetry-semantic-conventions==0.60b1
+#39 12.51  + packaging==26.0
+#39 12.51  + pgvector==0.5.0
+#39 12.51  + pillow==12.3.0
+#39 12.51  + pluggy==1.6.0
+#39 12.51  + protobuf==7.36.1
+#39 12.51  + psycopg2-binary==2.9.13
+#39 12.51  + pwdlib==0.3.1
+#39 12.51  + pyasn1==0.6.4
+#39 12.51  + pyasn1-modules==0.4.2
+#39 12.51  + pycparser==3.0
+#39 12.51  + pydantic==2.13.5
+#39 12.51  + pydantic-ai-slim==2.44.0
+#39 12.51  + pydantic-core==2.46.5
+#39 12.51  + pydantic-graph==2.44.0
+#39 12.51  + pygments==2.20.0
+#39 12.51  + pyjwt==2.14.0
+#39 12.51  + pyotp==2.10.0
+#39 12.51  + pypdf==6.19.0
+#39 12.51  + pytest==9.1.1
+#39 12.51  + pytest-asyncio==1.4.0
+#39 12.51  + pytest-cov==7.1.0
+#39 12.51  + python-dateutil==2.9.0.post0
+#39 12.51  + python-dotenv==1.2.3
+#39 12.51  + python-multipart==0.0.32
+#39 12.51  + pyyaml==6.0.3
+#39 12.51  + redis==8.1.0
+#39 12.51  + regex==2026.9.10
+#39 12.51  + requests==2.34.2
+#39 12.51  + resend==2.46.0
+#39 12.51  + rich==14.3.1
+#39 12.51  + s3transfer==0.19.0
+#39 12.51  + sentry-sdk==2.69.2
+#39 12.51  + shellingham==1.5.4
+#39 12.51  + six==1.17.0
+#39 12.51  + sniffio==1.3.1
+#39 12.51  + soupsieve==2.9.2
+#39 12.51  + sqlalchemy==2.0.46
+#39 12.51  + sqlalchemy-utils==0.42.1
+#39 12.51  + sqlmodel==0.0.42
+#39 12.51  + starlette==1.6.0
+#39 12.51  + stripe==15.6.1
+#39 12.51  + tenacity==9.1.2
+#39 12.51  + tiktoken==0.14.0
+#39 12.51  + truststore==0.10.4
+#39 12.51  + typer==0.27.2
+#39 12.51  + typing-extensions==4.15.0
+#39 12.51  + typing-inspection==0.4.2
+#39 12.51  + urllib3==2.7.0
+#39 12.51  + uvicorn==0.53.0
+#39 12.51  + websockets==15.0.1
+#39 12.51  + workos==10.3.0
+#39 12.51  + zipp==4.1.0
+#39 DONE 15.1s
+
+#40 [app runner 10/20] COPY ./apps/api ./
+#40 DONE 1.0s
+
+#41 [app runner 11/20] RUN if [ "false" = "true" ]; then rm -rf /app/api/ee; fi
+#41 DONE 0.6s
+
+#42 [app runner 12/20] WORKDIR /app/collab
+#42 DONE 0.3s
+
+#43 [app runner 13/20] COPY --from=collab-builder /app/dist ./dist
+#43 DONE 0.2s
+
+#44 [app runner 14/20] COPY apps/collab/package.json apps/collab/bun.lock* ./
+#44 DONE 0.3s
+
+#45 [app runner 15/20] RUN bun install --frozen-lockfile --production
+#45 0.549 bun install v1.4.2 (744846f84)
+#45 1.202 
+#45 1.202 + @hocuspocus/extension-database@4.0.0
+#45 1.202 + @hocuspocus/server@4.0.0
+#45 1.202 + dotenv@17.3.1
+#45 1.202 + ioredis@6.0.0
+#45 1.202 + jsonwebtoken@9.0.3
+#45 1.202 + yjs@13.6.29
+#45 1.202 
+#45 1.202 34 packages installed [683.00ms]
+#45 DONE 1.7s
+
+#46 [app runner 16/20] WORKDIR /app
+#46 DONE 0.3s
+
+#47 [app runner 17/20] COPY ./docker/nginx.conf /etc/nginx/http.d/default.conf
+#47 DONE 0.2s
+
+#48 [app runner 18/20] COPY ./apps/api/docker-entrypoint.sh /app/api/docker-entrypoint.sh
+#48 DONE 0.3s
+
+#49 [app runner 19/20] COPY ./docker/start.sh /app/start.sh
+#49 DONE 0.2s
+
+#50 [app runner 20/20] RUN chmod +x /app/api/docker-entrypoint.sh /app/start.sh
+#50 DONE 0.6s
+
+#51 [app] exporting to image
+#51 exporting layers
+#51 exporting layers 11.2s done
+#51 exporting manifest sha256:857c8817649d5a177c8e0f4ebdc30f1c19a27a9da1861f0166804a8cbe49fba4 0.1s done
+#51 exporting config sha256:eb913e49f0c98963c3a18959be0758fc82938e2aad81f7d83ca3219eab902194 0.1s done
+#51 exporting attestation manifest sha256:15e45a3731aae2d6c9d773cf8a4c6a338e7e1cb624cb3b97d23813addca26f71 0.1s done
+#51 exporting manifest list sha256:5d2c986a6fb23f86ceab3fac34feef0f03344f845d27b1594d7e64dbf0282e65
+#51 exporting manifest list sha256:5d2c986a6fb23f86ceab3fac34feef0f03344f845d27b1594d7e64dbf0282e65 0.1s done
+#51 naming to docker.io/library/cvehunt_learnhouse_app:1.3.6
+#51 naming to docker.io/library/cvehunt_learnhouse_app:1.3.6 0.0s done
+#51 unpacking to docker.io/library/cvehunt_learnhouse_app:1.3.6
+#51 unpacking to docker.io/library/cvehunt_learnhouse_app:1.3.6 6.6s done
+#51 DONE 18.2s
+
+#52 [app] resolving provenance for metadata file
+#52 DONE 0.0s
+ app  Built

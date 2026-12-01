@@ -1,0 +1,10 @@
+{
+  "scan_id": "6l1ym0f7",
+  "repo": "learnhouse",
+  "run_id": 19,
+  "model": "claude-opus-4-8",
+  "status": "done",
+  "commit_sha": "5e28b0723176b34ba8777b9980db352268aa8234",
+  "findings": 40,
+  "created_at": 1790568764.9014373
+}
